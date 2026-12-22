@@ -1,0 +1,6 @@
+System Info Report
+Platform    : win32 
+CPU Cores   : 12
+Total Ram   : 15.909957885742188
+Free Ram    : 4.866405487060547
+Generated   : 2026-12-22T11:50:29.497Z
