@@ -1,14 +1,19 @@
 const cart = ["shoes", "pants", "kurta"];
 
-const promise = createOrder(cart);
-// console.log(promise)
-promise.then(function(orderID){
-    console.log(orderID)
-    // proceedToPayment(orderId);
+createOrder(cart)
+.then(function(orderId){
+    console.log(orderId)
+    return orderId;
+})
+.then(function(orderId){
+    return proceedToPayment(orderId);
+})
+.then(function(paymentInfo){
+    console.log(paymentInfo);
 })
 .catch(function(err){
-    console.log(err.message)
-})
+    console.log(err.message);
+});
 
 function createOrder(cart) {
     const pr = new Promise(function(resolve,reject){
@@ -24,7 +29,7 @@ function createOrder(cart) {
         if(orderId){
             setTimeout(function(){
                 resolve(orderId);
-            },5000)
+            },2000)
             
         }
     });
@@ -32,5 +37,11 @@ function createOrder(cart) {
 }
 
 function validateCart(cart){
-    return false;
+    return true;
+}
+
+function proceedToPayment(orderId){
+    return new Promise(function(resolve,reject){
+        resolve("Payment Successful");
+    })
 }
