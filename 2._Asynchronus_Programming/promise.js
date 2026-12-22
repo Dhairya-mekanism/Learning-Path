@@ -13,7 +13,10 @@ createOrder(cart)
 })
 .catch(function(err){
     console.log(err.message);
-});
+})
+.then(()=>{
+    console.log("It will run no matter what")
+})
 
 function createOrder(cart) {
     const pr = new Promise(function(resolve,reject){
