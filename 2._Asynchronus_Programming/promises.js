@@ -24,7 +24,15 @@ const p3 = new Promise((resolve, reject) => {
 //         console.log(err);
 //     })
 
-Promise.race([p1,p2,p3])
+// Promise.race([p1,p2,p3])
+//     .then(res => {
+//         console.log(res);
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     })
+
+Promise.any([p1,p2,p3])
     .then(res => {
         console.log(res);
     })
